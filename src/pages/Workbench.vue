@@ -13,6 +13,7 @@ const scenarioIndex = ref(0)
 const values = ref({ ...scenarios[0].values })
 const excluded = ref<string[]>([])
 const error = ref('')
+const pendingIds = computed(() => workspace.pendingIds())
 const run = computed(() => app.state.runs[0])
 function choose(index: number) {
   scenarioIndex.value = index
@@ -39,8 +40,9 @@ function submit() {
             @change="values[field.key] = $event" />
         </div>
         <fieldset class="checklist"><legend>输入记录</legend>
-          <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}</label>
+          <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" :disabled="pendingIds.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}<small v-if="pendingIds.includes(item.id)">待核对</small></label>
         </fieldset>
+        <p v-if="pendingIds.length" class="feedback" role="status">{{ pendingIds.length }} 条记录等待核对，暂不参与配箱。<RouterLink class="app-link" to="/records">前往{{ meta.modules[1] }}</RouterLink></p>
         <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'">{{ meta.action }}</AppButton>
           <RouterLink v-if="run" class="app-link" to="/handoff">转到{{ meta.modules[3] }}</RouterLink>
         </div>

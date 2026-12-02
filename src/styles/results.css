@@ -27,3 +27,26 @@
 .scenario { display: grid; gap: 2px; text-align: left; padding: 9px 11px; border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
 .scenario[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
 .scenario small { font-size: 12px; }
+
+.review-panel { margin-bottom: 20px; border-color: var(--warn); }
+.review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.review-head h2 { margin-bottom: 4px; }
+.review-hint { font-size: 13px; margin-bottom: 12px; }
+.review-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.review-row { background: var(--panel); padding: 14px 16px; display: grid; gap: 10px; }
+.review-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.review-title small { margin-left: auto; }
+.review-text { margin: 0; font-size: 13px; }
+.review-picks { display: grid; gap: 9px; }
+.review-item { display: grid; grid-template-columns: minmax(92px,130px) minmax(0,1fr) max-content; align-items: center; gap: 10px; }
+.review-label { font-weight: 600; font-size: 13px; }
+.review-sides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.review-sides .side:nth-child(2) { border-style: dashed; }
+.side { text-align: left; padding: 7px 10px; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); overflow-wrap: anywhere; }
+.side[aria-pressed=true] { border-color: var(--accent); background: var(--panel-strong); box-shadow: inset 3px 0 0 var(--accent); }
+.review-picks label { display: flex; align-items: center; justify-content: start; gap: 7px; font-size: 13px; white-space: nowrap; }
+.review-picks.delete-picks { display: flex; flex-wrap: wrap; gap: 18px; }
+@media (max-width: 620px) {
+  .review-item { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .review-sides { grid-template-columns: minmax(0,1fr); }
+}
